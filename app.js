@@ -1,6 +1,7 @@
 "use strict";
 const base = "https://furukawaluzia-lt1.github.io/";
 const games = [
+ {id:"expedicao-matematica",title:"Expedição Matemática",subject:"Recomposição da aprendizagem",type:"Jogo",art:"expedicao-matematica",url:base+"horizonte-de-jogos/expedicao-matematica.html",description:"Seis blocos, 36 desafios de quantidades, contagem, cálculos e situações-problema, com pódio final e área do professor."},
  {id:"corrida-lunar",title:"Corrida Lunar",subject:"Operações",type:"Jogo",art:"lunar",description:"Uma missão até a Lua com desafios de multiplicação, divisão, múltiplos e divisores."},
  {id:"expresso-decimal",title:"Expresso Decimal",subject:"Números decimais",type:"Jogo",art:"expresso",description:"Embarque na ferrovia encantada para comparar, ordenar e localizar números decimais.",extras:[["Kit Passaporte (PDF)","Expresso-Decimal-Kit-Passaporte.pdf"]]},
  {id:"radar-qvl",title:"Radar QVL",subject:"Valor posicional",type:"Jogo",art:"radar",description:"Viaje nas alturas e investigue o valor de cada algarismo no quadro de valor de lugar.",extras:[["Diário de Voo (PDF)","Radar-QVL-Kit-Diario-de-Voo.pdf"]]},
@@ -27,7 +28,7 @@ const titles={
  recent:["SEU HISTÓRICO","Acessados recentemente","Continue explorando o que você abriu neste navegador."],
  teacher:["RECOMPOSIÇÃO DA APRENDIZAGEM","Área do professor","Guias, rubricas e materiais de apoio."]
 };
-const gameUrl=g=>base+encodeURIComponent(g.id)+"/"+(g.suffix||"");
+const gameUrl=g=>g.url||base+encodeURIComponent(g.id)+"/"+(g.suffix||"");
 let toastTimer;
 function toast(msg){$("#toast").textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#toast").textContent="",3200)}
 function record(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,40);save("horizonte-recent-v1",recent)}
