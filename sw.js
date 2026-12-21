@@ -1,5 +1,5 @@
-const CACHE="horizonte-jogos-v8";
-const SHELL=["./","index.html","style.css","logo-leste-1-transparente.webp","app.js?v=8","manifest.webmanifest","icon-192.png","icon-512.png","lunar.webp","horizonte-capa.webp","expresso.webp","radar.webp","mina.webp","abaco.webp","enigma.webp","geometria.webp","livro.webp","fracoes.webp","expedicao-matematica.webp","expedicao-matematica.html"];
+const CACHE="horizonte-jogos-v9";
+const SHELL=["./","index.html","style.css","logo-leste-1-transparente.webp","app.js?v=9","manifest.webmanifest","icon-192.png","icon-512.png","lunar.webp","horizonte-capa.webp","expresso.webp","radar.webp","mina.webp","abaco.webp","enigma.webp","geometria.webp","livro.webp","fracoes.webp","expedicao-matematica.webp","expedicao-matematica.html"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))));
 self.addEventListener("fetch",event=>{
