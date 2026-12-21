@@ -1,6 +1,7 @@
 "use strict";
 const base = "https://furukawaluzia-lt1.github.io/";
 const games = [
+ {"id":"enigma-das-piramides","title":"Horizonte — O Enigma das Pirâmides","subject":"Geometria – Expansão","type":"Jogo","art":"piramides-personagens","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/enigma-das-piramides.html","description":"Explore o Egito Antigo com Aurora, ORI, Lumi e R.O.M. em seis mundos e 12 desafios de sólidos, planificações, ângulos, simetria e congruência."},
  {"id":"expedicao-matematica","title":"Expedição Matemática","subject":"Recomposição da aprendizagem – Aquisição","type":"Jogo","art":"expedicao-matematica","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/expedicao-matematica.html","description":"Seis blocos, 36 desafios revisados com base no Material Horizonte – Aquisição, progressão, pódio final e área do professor.","extras":[["Cartas de percepção de quantidades (PDF)","https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Expedicao-Matematica-Cartas-Sem-Validacao.pdf"],["Dominó de numerais e quantidades (PDF)","https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Domino-Numerais-e-Quantidades-Expedicao-Matematica.pdf"],["Tabuleiro de composição e decomposição (PDF)","https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Tabuleiro-Composicao-e-Decomposicao-Alinhado-Horizonte.pdf"],["Quadros de cinco e de dez (PDF)","https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Quadros-de-Cinco-e-de-Dez-Expedicao-Matematica.pdf"],["Matriz de alinhamento e intervenção (PDF)","https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Expedicao-Matematica-Matriz-Alinhamento-Horizonte.pdf"]]},
  {id:"corrida-lunar",title:"Corrida Lunar",subject:"Operações",type:"Jogo",art:"lunar",description:"Uma missão até a Lua com desafios de multiplicação, divisão, múltiplos e divisores."},
  {id:"expresso-decimal",title:"Expresso Decimal",subject:"Números decimais",type:"Jogo",art:"expresso",description:"Embarque na ferrovia encantada para comparar, ordenar e localizar números decimais.",extras:[["Kit Passaporte (PDF)","Expresso-Decimal-Kit-Passaporte.pdf"]]},
@@ -88,5 +89,6 @@ $("#install").addEventListener("click",async()=>{if(installPrompt){try{await ins
 $("#done-install").addEventListener("click",()=>$("#install-dialog").close());$("#close-install").addEventListener("click",()=>$("#install-dialog").close());
 go("catalog",false);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
 
 
