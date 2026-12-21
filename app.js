@@ -13,6 +13,7 @@ const games = [
  {id:"LivroMissaoHorizonte",title:"Missão Horizonte: O Livro",subject:"Desafios variados",type:"Livro interativo",art:"livro",description:"Uma aventura matemática pelo Brasil, com ilustrações, narração, música e quinze desafios.",extras:[["Livro em PDF","livro.pdf"]]}
 ];
 const resources=[
+ {"id":"piramides-kit-desplugado","title":"O Enigma das Pirâmides – Kit Desplugado","subject":"Geometria – Expansão","type":"Material de apoio","art":"piramides-personagens","description":"Kit ilustrado em A4: 14 páginas, 12 desafios, planificações recortáveis, passaporte de cristais, gabarito e orientações para o professor.","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Horizonte-Enigma-das-Piramides-Kit-Desplugado.pdf"},
  {"id":"expedicao-cartas","title":"Expedição Matemática – Cartas de percepção de quantidades","subject":"Recomposição da aprendizagem – Aquisição","type":"Material de apoio","art":"expedicao-matematica","description":"Cartas colecionáveis e desafios de percepção, contagem e cálculo.","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Expedicao-Matematica-Cartas-Sem-Validacao.pdf"},
  {"id":"expedicao-domino","title":"Expedição Matemática – Dominó de numerais e quantidades","subject":"Recomposição da aprendizagem – Aquisição","type":"Material de apoio","art":"expedicao-matematica","description":"Pareamento de numerais e quantidades até 10, para imprimir.","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Domino-Numerais-e-Quantidades-Expedicao-Matematica.pdf"},
  {"id":"expedicao-tabuleiro","title":"Expedição Matemática – Tabuleiro de composição e decomposição","subject":"Recomposição da aprendizagem – Aquisição","type":"Material de apoio","art":"expedicao-matematica","description":"Representação de partes e total com manipulação e registro.","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Tabuleiro-Composicao-e-Decomposicao-Alinhado-Horizonte.pdf"},
@@ -89,6 +90,7 @@ $("#install").addEventListener("click",async()=>{if(installPrompt){try{await ins
 $("#done-install").addEventListener("click",()=>$("#install-dialog").close());$("#close-install").addEventListener("click",()=>$("#install-dialog").close());
 go("catalog",false);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
 
 
 
