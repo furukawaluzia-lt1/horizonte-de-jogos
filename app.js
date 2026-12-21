@@ -13,20 +13,19 @@ const games = [
 const resources=[
  {id:"tutor-fracoes-rubrica",title:"Rubrica Formativa de Frações",subject:"Avaliação e frações",type:"Material de apoio",art:"fracoes",description:"Instrumento revisado para observar estratégias, registrar evidências e planejar intervenções.",extras:[["Versão PDF","Modelo_Rubrica_Fracoes_Professor_Tutor_Revisao.pdf"],["Versão Word","Modelo_Rubrica_Fracoes_Professor_Tutor_Revisao.docx"]]},
  {id:"Tutor",title:"Guia de Avaliação Formativa",subject:"Avaliação e frações",type:"Material de apoio",art:"fracoes",description:"Percurso de observação, atividades, rubrica e orientações para a devolutiva do Professor Tutor.",suffix:"#jogos",extras:[["Guia completo",""]]},
- {id:"painel-uso-professor-tutor",title:"Painel de Uso do Professor Tutor",subject:"Monitoramento",type:"Painel de acompanhamento",art:"",description:"Consulte o painel existente de acessos, permanência, acertos e solicitações de impressão dos materiais monitorados."},
 ];
 const all=[...games,...resources];
 const $=s=>document.querySelector(s);
 const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-let favorites=new Set(read("horizonte-favorites-v1",[])),recent=read("horizonte-recent-v1",[]);
+let favorites=new Set(read("horizonte-favorites-v1",[]).filter(id=>all.some(g=>g.id===id))),recent=read("horizonte-recent-v1",[]).filter(id=>all.some(g=>g.id===id));
 let view="catalog",subject="Todos",search="",sort="recommended";
 const titles={
  catalog:["ACERVO DE MATEMÁTICA","Encontre sua próxima missão","Escolha o conteúdo e comece a jogar."],
  favorites:["SUA COLEÇÃO","Meus favoritos","Os materiais que você salvou neste navegador."],
  recent:["SEU HISTÓRICO","Acessados recentemente","Continue explorando o que você abriu neste navegador."],
- teacher:["RECOMPOSIÇÃO DA APRENDIZAGEM","Área do professor","Guias, rubricas, materiais de apoio e acompanhamento."]
+ teacher:["RECOMPOSIÇÃO DA APRENDIZAGEM","Área do professor","Guias, rubricas e materiais de apoio."]
 };
 const gameUrl=g=>base+encodeURIComponent(g.id)+"/"+(g.suffix||"");
 let toastTimer;
@@ -43,7 +42,7 @@ function makeCard(g){
  const heart=node.querySelector(".heart");const active=favorites.has(g.id);heart.textContent=active?"♥":"♡";heart.setAttribute("aria-pressed",String(active));heart.setAttribute("aria-label",active?"Remover "+g.title+" dos favoritos":"Adicionar "+g.title+" aos favoritos");heart.addEventListener("click",()=>toggleFavorite(g));
  node.querySelector(".subject").textContent=g.subject;
  node.querySelector("h3").textContent=g.title;node.querySelector(".description").textContent=g.description;
- const link=node.querySelector(".play");link.href=gameUrl(g);link.setAttribute("aria-label",(g.type==="Jogo"?"Jogar ":"Abrir ")+g.title);node.querySelector(".play-label").textContent=g.type==="Jogo"?"Jogar agora":g.type==="Livro interativo"?"Ler e jogar":g.type==="Painel de acompanhamento"?"Abrir painel":"Abrir material";link.addEventListener("click",()=>record(g.id));
+ const link=node.querySelector(".play");link.href=gameUrl(g);link.setAttribute("aria-label",(g.type==="Jogo"?"Jogar ":"Abrir ")+g.title);node.querySelector(".play-label").textContent=g.type==="Jogo"?"Jogar agora":g.type==="Livro interativo"?"Ler e jogar":"Abrir material";link.addEventListener("click",()=>record(g.id));
  node.querySelector(".share").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(gameUrl(g));toast("Link copiado!")}catch{window.prompt("Copie o link:",gameUrl(g))}});
  if(g.extras)for(const [label,path] of g.extras){const a=document.createElement("a");a.textContent=label;a.href=base+encodeURIComponent(g.id)+"/"+encodeURI(path);a.target="_blank";a.rel="noopener noreferrer";node.querySelector(".extra").append(a)}
  return node;
@@ -60,7 +59,6 @@ function render(){
  $("#cards").replaceChildren(...shown.map(makeCard));$("#empty").hidden=shown.length>0;
  $("#clear").hidden=!search&&subject==="Todos";
  $("#fav-count").textContent=favorites.size?favorites.size:"";
- $("#teacher-note").hidden=view!=="teacher";
  $("#empty-title").textContent=view==="favorites"&&!list.length?"Nenhum favorito ainda":view==="recent"&&!list.length?"Nenhum acesso recente":"Nenhum resultado";
  $("#empty-sub").textContent=!list.length&&view==="favorites"?"Toque no coração de um material para encontrá-lo aqui.":!list.length&&view==="recent"?"Abra um jogo para encontrá-lo aqui depois.":"Tente outro termo ou selecione todos os conteúdos.";
  $("#empty-action").textContent=list.length?"Limpar filtros":"Explorar jogos";
