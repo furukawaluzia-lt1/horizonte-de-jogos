@@ -1,7 +1,7 @@
 "use strict";
 const base = "https://furukawaluzia-lt1.github.io/";
 const games = [
- {id:"expedicao-matematica",title:"Expedição Matemática",subject:"Recomposição da aprendizagem",type:"Jogo",art:"expedicao-matematica",url:base+"horizonte-de-jogos/expedicao-matematica.html",description:"Seis blocos, 36 desafios de quantidades, contagem, cálculos e situações-problema, com pódio final e área do professor."},
+ {id:"expedicao-matematica",title:"Expedição Matemática",subject:"Recomposição da aprendizagem",type:"Jogo",art:"expedicao-matematica",url:base+"horizonte-de-jogos/expedicao-matematica.html",description:"Seis blocos, 36 desafios de quantidades, contagem, cálculos e situações-problema, com pódio final e área do professor.",extras:[["Cartas colecionáveis (PDF)","https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Expedicao-Matematica-Cartas-Sem-Validacao.pdf"]]},
  {id:"corrida-lunar",title:"Corrida Lunar",subject:"Operações",type:"Jogo",art:"lunar",description:"Uma missão até a Lua com desafios de multiplicação, divisão, múltiplos e divisores."},
  {id:"expresso-decimal",title:"Expresso Decimal",subject:"Números decimais",type:"Jogo",art:"expresso",description:"Embarque na ferrovia encantada para comparar, ordenar e localizar números decimais.",extras:[["Kit Passaporte (PDF)","Expresso-Decimal-Kit-Passaporte.pdf"]]},
  {id:"radar-qvl",title:"Radar QVL",subject:"Valor posicional",type:"Jogo",art:"radar",description:"Viaje nas alturas e investigue o valor de cada algarismo no quadro de valor de lugar.",extras:[["Diário de Voo (PDF)","Radar-QVL-Kit-Diario-de-Voo.pdf"]]},
@@ -12,6 +12,7 @@ const games = [
  {id:"LivroMissaoHorizonte",title:"Missão Horizonte: O Livro",subject:"Desafios variados",type:"Livro interativo",art:"livro",description:"Uma aventura matemática pelo Brasil, com ilustrações, narração, música e quinze desafios.",extras:[["Livro em PDF","livro.pdf"]]}
 ];
 const resources=[
+ {id:"expedicao-cartas",title:"Expedição Matemática – Cartas colecionáveis",subject:"Recomposição da aprendizagem",type:"Material de apoio",art:"expedicao-matematica",description:"Kit pedagógico desplugado em PDF para imprimir e utilizar nas intervenções.",url:base+"horizonte-de-jogos/Expedicao-Matematica-Cartas-Sem-Validacao.pdf"},
  {id:"tutor-fracoes-rubrica",title:"Rubrica Formativa de Frações",subject:"Avaliação e frações",type:"Material de apoio",art:"fracoes",description:"Instrumento revisado para observar estratégias, registrar evidências e planejar intervenções.",extras:[["Versão PDF","Modelo_Rubrica_Fracoes_Professor_Tutor_Revisao.pdf"],["Versão Word","Modelo_Rubrica_Fracoes_Professor_Tutor_Revisao.docx"]]},
  {id:"Tutor",title:"Guia de Avaliação Formativa",subject:"Avaliação e frações",type:"Material de apoio",art:"fracoes",description:"Percurso de observação, atividades, rubrica e orientações para a devolutiva do Professor Tutor.",suffix:"#jogos",extras:[["Guia completo",""]]},
 ];
@@ -45,7 +46,7 @@ function makeCard(g){
  node.querySelector("h3").textContent=g.title;node.querySelector(".description").textContent=g.description;
  const link=node.querySelector(".play");link.href=gameUrl(g);link.setAttribute("aria-label",(g.type==="Jogo"?"Jogar ":"Abrir ")+g.title);node.querySelector(".play-label").textContent=g.type==="Jogo"?"Jogar agora":g.type==="Livro interativo"?"Ler e jogar":"Abrir material";link.addEventListener("click",()=>record(g.id));
  node.querySelector(".share").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(gameUrl(g));toast("Link copiado!")}catch{window.prompt("Copie o link:",gameUrl(g))}});
- if(g.extras)for(const [label,path] of g.extras){const a=document.createElement("a");a.textContent=label;a.href=base+encodeURIComponent(g.id)+"/"+encodeURI(path);a.target="_blank";a.rel="noopener noreferrer";node.querySelector(".extra").append(a)}
+ if(g.extras)for(const [label,path] of g.extras){const a=document.createElement("a");a.textContent=label;a.href=path.startsWith("https://")?path:base+encodeURIComponent(g.id)+"/"+encodeURI(path);a.target="_blank";a.rel="noopener noreferrer";node.querySelector(".extra").append(a)}
  return node;
 }
 function render(){
@@ -83,3 +84,4 @@ $("#install").addEventListener("click",async()=>{if(installPrompt){try{await ins
 $("#done-install").addEventListener("click",()=>$("#install-dialog").close());$("#close-install").addEventListener("click",()=>$("#install-dialog").close());
 go("catalog",false);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
