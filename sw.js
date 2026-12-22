@@ -1,5 +1,5 @@
-const CACHE="horizonte-jogos-v12";
-const SHELL=["./","index.html","style.css","logo-leste-1-transparente.webp","app.js?v=12","manifest.webmanifest","icon-192.png","icon-512.png","lunar.webp","horizonte-capa.webp","expresso.webp","radar.webp","mina.webp","abaco.webp","enigma.webp","geometria.webp","livro.webp","fracoes.webp","expedicao-matematica.webp","expedicao-matematica.html","enigma-das-piramides.html","piramides-personagens.webp","piramides-mapa.webp","piramides-cenarios.webp","piramides-desert-whale.mp3"];
+const CACHE="horizonte-jogos-v13";
+const SHELL=["./","index.html","style.css","logo-leste-1-transparente.webp","app.js?v=13","manifest.webmanifest","icon-192.png","icon-512.png","lunar.webp","horizonte-capa.webp","expresso.webp","radar.webp","mina.webp","abaco.webp","enigma.webp","geometria.webp","livro.webp","fracoes.webp","expedicao-matematica.webp","expedicao-matematica.html","enigma-das-piramides.html","piramides-personagens.webp","piramides-mapa.webp","piramides-cenarios.webp","piramides-desert-whale.mp3"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('horizonte-jogos-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
