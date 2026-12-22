@@ -12,6 +12,8 @@ const games = [
  {id:"exploradores-geometria-horizonte",title:"Exploradores da Geometria",subject:"Geometria",type:"Jogo",art:"geometria",description:"Investigue formas e sólidos em 18 desafios progressivos, sozinho ou em equipe."},
  {id:"LivroMissaoHorizonte",title:"Missão Horizonte: O Livro",subject:"Desafios variados",type:"Livro interativo",art:"livro",description:"Uma aventura matemática pelo Brasil, com ilustrações, narração, música e quinze desafios.",extras:[["Livro em PDF","livro.pdf"]]}
 ];
+const edicao2026 = new Set(["LivroMissaoHorizonte","exploradores-geometria-horizonte","enigma-geometrico-horizonte"]);
+for (const g of games) g.edition = edicao2026.has(g.id) ? "2026.2" : "2027.1";
 const resources=[
  {"id":"piramides-kit-desplugado","title":"O Enigma das Pirâmides – Kit Desplugado","subject":"Geometria – Expansão","type":"Material de apoio","art":"piramides-personagens","description":"Kit ilustrado em A4: 14 páginas, 12 desafios, planificações recortáveis, passaporte de cristais, gabarito e orientações para o professor.","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Horizonte-Enigma-das-Piramides-Kit-Desplugado.pdf"},
  {"id":"expedicao-cartas","title":"Expedição Matemática – Cartas de percepção de quantidades","subject":"Recomposição da aprendizagem – Aquisição","type":"Material de apoio","art":"expedicao-matematica","description":"Cartas colecionáveis e desafios de percepção, contagem e cálculo.","url":"https://furukawaluzia-lt1.github.io/horizonte-de-jogos/Expedicao-Matematica-Cartas-Sem-Validacao.pdf"},
@@ -49,6 +51,7 @@ function makeCard(g){
  node.querySelector(".type").textContent=g.type;
  const heart=node.querySelector(".heart");const active=favorites.has(g.id);heart.textContent=active?"♥":"♡";heart.setAttribute("aria-pressed",String(active));heart.setAttribute("aria-label",active?"Remover "+g.title+" dos favoritos":"Adicionar "+g.title+" aos favoritos");heart.addEventListener("click",()=>toggleFavorite(g));
  node.querySelector(".subject").textContent=g.subject;
+ if(g.edition){const label=document.createElement("span");label.className="subject";label.style.cssText="display:inline-block;margin-left:8px;border:1px solid currentColor;border-radius:6px;padding:2px 6px;white-space:nowrap";label.textContent=g.edition;node.querySelector(".subject").after(label); }
  node.querySelector("h3").textContent=g.title;node.querySelector(".description").textContent=g.description;
  const link=node.querySelector(".play");link.href=gameUrl(g);link.setAttribute("aria-label",(g.type==="Jogo"?"Jogar ":"Abrir ")+g.title);node.querySelector(".play-label").textContent=g.type==="Jogo"?"Jogar agora":g.type==="Livro interativo"?"Ler e jogar":"Abrir material";link.addEventListener("click",()=>record(g.id));
  node.querySelector(".share").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(gameUrl(g));toast("Link copiado!")}catch{window.prompt("Copie o link:",gameUrl(g))}});
@@ -61,7 +64,7 @@ function render(){
  if(!filters.includes(subject))subject="Todos";
  $("#filters").replaceChildren(...filters.map(s=>{const btn=document.createElement("button");btn.className="filter"+(s===subject?" selected":"");btn.textContent=s;btn.setAttribute("aria-pressed",String(s===subject));btn.addEventListener("click",()=>{subject=s;render()});return btn}));
  const query=normalize(search.trim());
- let shown=list.filter(g=>(subject==="Todos"||g.subject===subject)&&normalize([g.title,g.subject,g.description,g.type,g.id].join(" ")).includes(query));
+ let shown=list.filter(g=>(subject==="Todos"||g.subject===subject)&&normalize([g.title,g.subject,g.description,g.type,g.id,g.edition].join(" ")).includes(query));
  if(sort!=="recommended") shown.sort((a,b)=>a.title.localeCompare(b.title,"pt-BR")*(sort==="az"?1:-1));
  $("#count").textContent=shown.length+" "+(shown.length===1?"material encontrado":"materiais encontrados");
  $("#cards").replaceChildren(...shown.map(makeCard));$("#empty").hidden=shown.length>0;
